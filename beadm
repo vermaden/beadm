@@ -1,6 +1,6 @@
 #!/bin/sh -e
 
-# Copyright (c) 2012-2022 Slawomir Wojciech Wojtczak (vermaden)
+# Copyright (c) 2012-2025 Slawomir Wojciech Wojtczak (vermaden)
 # Copyright (c) 2012-2013 Bryan Drewery (bdrewery)
 # Copyright (c) 2012-2013 Mike Clarke (rawthey)
 # Copyright (c) 2013      Dancho Penev (dpslavov)
@@ -50,7 +50,7 @@ then
   echo "  /  /  //  ___//  /  //  /  //  /  /  /\ \ /  /  // /  "
   echo "  \____/ \____/ \_____\\\____//__/__/__/  \_\\\____//_/ "
   echo
-  echo "beadm 1.3.6 2022/06/01"
+  echo "beadm 1.3.6 2026/12/13"
   echo
   exit 0
 fi
@@ -1006,7 +1006,7 @@ EOF
     MOUNT=$( mount )
     MOUNTPOINT=$( echo "${MOUNT}" | grep -m 1 "^${POOL}/${BEDS}/${2} on " | awk '{print $3}' )
     echo "Entered chroot(8) for '${2}' boot environment"
-    chroot "${MOUNTPOINT}"
+    env PS1="BE/${2} # " PS2="BE/> " chroot "${MOUNTPOINT}"
     "${0}" umount -f "${2}" 1> /dev/null 2> /dev/null
     echo "Leaved from chroot(8) for '${2}' boot environment"
     ;;
